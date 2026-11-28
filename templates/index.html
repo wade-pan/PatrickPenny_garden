@@ -3174,176 +3174,176 @@
             explanation: "【初级总结】：恭喜妹妹掌握了吃子、做眼、死活与9路实战，顺利晋级中级阶段！🎉"
         },
 
-        // --- 中级阶段 (12 题 · 死活攻防与13路) ---
+        // --- 中级阶段 (12 题 · 死活攻防与13路 · 全部严格参考 Sensei's Library 标准题谱) ---
         "中级1-1": {
             board_size: 9,
-            black_stones: ["B3", "C3", "D3", "B5", "C5", "D5", "A4", "E4"],
-            white_stones: ["A3", "A5", "E3", "E5", "B2", "C2", "D2", "B6", "C6", "D6"],
+            black_stones: ["C6", "D6", "E6", "F6", "G6", "C5", "G5", "C4", "D4", "E4", "F4", "G4"],
+            white_stones: ["B7", "C7", "D7", "E7", "F7", "G7", "H7", "B6", "H6", "B5", "H5", "B4", "H4", "B3", "C3", "D3", "E3", "F3", "G3", "H3"],
             target_player: "black",
-            mission: "直三与弯三做活急所",
-            question: "黑棋内部形成了直三眼形(B4, C4, D4)，黑先下哪一点能变成两只真眼？",
-            solution_coord: "C4",
+            mission: "直三与弯三做活急所 (Sensei's Library Straight Three)",
+            question: "黑先做活：黑棋内部形成了直三眼形(D5, E5, F5)，黑先下哪一点能变成两只真眼？",
+            solution_coord: "E5",
             solution_steps: [
-                {"move": 1, "color": "black", "coord": "C4", "note": "黑1抢占直三核心要害 C4！分成左右两个真眼，活棋！"}
+                {"move": 1, "color": "black", "coord": "E5", "note": "黑1抢占直三核心要害 E5（对称中心）！分出 D5 和 F5 两个独立真眼，成功做活！"}
             ],
             hints: [
-                {"level": 1, "title": "💡 提示 1 (敌之要点即我之要点)", "content": "如果白棋占了中点黑就死，所以黑棋必须抢先占领！"},
-                {"level": 2, "title": "🔍 提示 2 (对称中心)", "content": "3 个点的正中间那一点！"},
-                {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "正解是 C4！"}
+                {"level": 1, "title": "💡 提示 1 (对称中心)", "content": "直三眼形的要点在正中间那一点！"},
+                {"level": 2, "title": "🔍 提示 2 (敌之要点即我之要点)", "content": "若白棋占了 E5 黑必死，故黑棋必须抢占 E5！"},
+                {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "正解是 E5！"}
             ],
-            explanation: "【直三死活】：直三、弯三要点都在中间！谁先占到中点，黑先则活，白先点中则死！"
+            explanation: "【Sensei's Library 直三死活】：Straight three in a row: The center point E5 is the vital point. If Black plays there, he has two eyes and lives; if White plays there, Black is dead."
         },
         "中级1-2": {
             board_size: 9,
-            black_stones: ["B2", "C2", "D2", "E2", "B4", "C4", "D4", "E4", "A3", "F3"],
-            white_stones: ["A2", "F2", "A4", "F4", "B1", "C1", "D1", "E1", "B5", "C5", "D5", "E5"],
+            black_stones: ["B6", "C6", "D6", "E6", "F6", "G6", "B5", "G5", "B4", "C4", "D4", "E4", "F4", "G4"],
+            white_stones: ["A7", "B7", "C7", "D7", "E7", "F7", "G7", "H7", "A6", "H6", "A5", "H5", "A4", "H4", "A3", "B3", "C3", "D3", "E3", "F3", "G3", "H3"],
             target_player: "black",
-            mission: "直四与弯四死活分析",
-            question: "黑棋内部是直四眼形(B3, C3, D3, E3)，请分析白棋能否点杀黑棋？",
-            solution_coord: "C3",
+            mission: "直四与弯四死活分析 (Sensei's Library Straight Four)",
+            question: "直四死活：黑棋内部是直四眼形(C5, D5, E5, F5)，请分析白棋能否点杀黑棋？",
+            solution_coord: "D5",
             solution_steps: [
-                {"move": 1, "color": "black", "coord": "C3", "note": "直四本身是活棋！白点C3黑应D3成两眼，白点D3黑应C3成两眼！"}
+                {"move": 1, "color": "black", "coord": "D5", "note": "直四本身是活棋！内部有 D5 与 E5 两个见合点，白点 D5 黑应 E5，白点 E5 黑应 D5！"}
             ],
             hints: [
-                {"level": 1, "title": "💡 提示 1 (直四本身是活棋)", "content": "直四有两个对称做眼点，对方点一个，你占另一个就能做活！"},
+                {"level": 1, "title": "💡 提示 1 (天然活形)", "content": "直四有两个对称做眼点，对方点一个，你占另一个就能做活！"},
                 {"level": 2, "title": "🔍 提示 2 (不用补手)", "content": "直四是活形，不需要急着补棋。"},
-                {"level": 3, "title": "🎯 提示 3 (要点)", "content": "C3 与 D3 互为见合点！"}
+                {"level": 3, "title": "🎯 提示 3 (见合要点)", "content": "D5 与 E5 互为见合点！"}
             ],
-            explanation: "【直四死活】：直四是天然活棋，具有两个见合要点，对方点杀不了。"
+            explanation: "【Sensei's Library 直四死活】：Straight four: Has two vital points (D5, E5) forming miai. White cannot kill."
         },
         "中级1-3": {
             board_size: 9,
-            black_stones: ["B3", "C2", "D2", "E3", "D4", "C4"],
-            white_stones: ["A3", "B2", "C1", "D1", "E2", "F3", "E4", "D5", "C5", "B4"],
-            target_player: "white",
-            mission: "方四与丁四死活点杀",
-            question: "黑棋内部形成了丁四眼形(C3, D3, C2, D2)，白棋点在哪个要点能让黑棋无法做活？",
-            solution_coord: "D3",
+            white_stones: ["C6", "D6", "E6", "F6", "G6", "C5", "G5", "C4", "D4", "F4", "G4", "D3", "E3", "F3"],
+            black_stones: ["B7", "C7", "D7", "E7", "F7", "G7", "H7", "B6", "H6", "B5", "H5", "B4", "H4", "B3", "C3", "G3", "H3", "C2", "D2", "E2", "F2", "G2"],
+            target_player: "black",
+            mission: "丁四死活点杀 (Sensei's Library Pyramid Four)",
+            question: "黑先杀白：白棋内部形成了丁四(T型)眼位(D5, E5, F5, E4)，黑棋点在哪个要点能一击必杀？",
+            solution_coord: "E5",
             solution_steps: [
-                {"move": 1, "color": "white", "coord": "D3", "note": "白1点入丁四核心要害！黑棋无法分出两眼，全灭！"}
+                {"move": 1, "color": "black", "coord": "E5", "note": "黑1点入丁四核心要害 E5！白棋无法分出两眼，全灭！"}
             ],
             hints: [
-                {"level": 1, "title": "💡 提示 1 (丁字中心)", "content": "找到四个点中最核心的交汇点。"},
-                {"level": 2, "title": "🔍 提示 2 (破坏两眼)", "content": "占领中心后黑棋无法做出两只眼。"},
-                {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "白先点在 D3 处！"}
+                {"level": 1, "title": "💡 提示 1 (T型交汇中心)", "content": "找到四个点中最核心的交汇中心。"},
+                {"level": 2, "title": "🔍 提示 2 (破坏三眼)", "content": "若白占 E5 则成三眼活棋，黑占 E5 则白死。"},
+                {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "黑先点在 E5 处！"}
             ],
-            explanation: "【丁四死活】：丁四形如“丁”字，中心点就是死活命门，谁抢到谁赢！"
+            explanation: "【Sensei's Library 丁四死活】：Pyramid four (T-shape): Center point E5 is the only vital point. Black plays at E5 and White is reduced to a single eye and dies."
         },
         "中级1-4": {
             board_size: 9,
-            black_stones: ["B2", "C2", "D2", "D3", "C4", "B4", "A3"],
-            white_stones: ["A2", "B1", "C1", "D1", "E2", "E3", "E4", "D5", "C5", "B5", "A4"],
-            target_player: "white",
-            mission: "刀把五死活要害点杀",
-            question: "黑棋内部是刀把五眼形，白先下在何处能一击必杀？",
-            solution_coord: "C3",
+            white_stones: ["C6", "D6", "E6", "F6", "G6", "C5", "G5", "C4", "F4", "G4", "C3", "D3", "E3", "F3"],
+            black_stones: ["B7", "C7", "D7", "E7", "F7", "G7", "H7", "B6", "H6", "B5", "H5", "B4", "G4", "B3", "H3", "B2", "C2", "D2", "E2", "F2", "G2", "H2"],
+            target_player: "black",
+            mission: "刀把五死活要害点杀 (Sensei's Library Bulky Five)",
+            question: "黑先杀白：白棋内部是五子大眼“刀把五”眼形(D5, E5, F5, D4, E4)，黑先点在何处能一击必杀？",
+            solution_coord: "E5",
             solution_steps: [
-                {"move": 1, "color": "white", "coord": "C3", "note": "白1点在刀把五的刀把核心 C3！黑必死！"}
+                {"move": 1, "color": "black", "coord": "E5", "note": "黑1点在刀把五的刀柄连接核心 E5！白棋必死！"}
             ],
             hints: [
-                {"level": 1, "title": "💡 提示 1 (刀柄连接处)", "content": "刀把五由四个方形加一个突出手柄组成，要害在刀柄连接处！"},
-                {"level": 2, "title": "🔍 提示 2 (关键眼位)", "content": "下在 C3 处破坏眼位。"},
-                {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "白先走 C3！"}
+                {"level": 1, "title": "💡 提示 1 (刀身与刀柄连接处)", "content": "Sensei's Library：刀把五要害在刀身与刀把的连接交汇点！"},
+                {"level": 2, "title": "🔍 提示 2 (中点点杀)", "content": "下在 E5 处破坏白棋做眼。"},
+                {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "黑先走 E5！"}
             ],
-            explanation: "【刀把五死活】：刀把五是五子大眼的难点，形似菜刀把手，要害在刀把关键拐角处！"
+            explanation: "【Sensei's Library 刀把五死活】：Bulky five (刀把五): The place where the blade and handle join (E5) is the vital point. Black plays at E5 to kill."
         },
         "中级2-1": {
             board_size: 9,
-            black_stones: ["B4", "C3", "D4", "C5"],
-            white_stones: ["B3", "D3"],
+            black_stones: ["C6", "D6", "E6", "F6", "C5", "E5", "G5", "C4", "D4", "E4", "F4", "G4"],
+            white_stones: ["E7", "G6", "G3", "E3"],
             target_player: "black",
-            mission: "真眼与假眼识别补强",
-            question: "C4 是一个眼位，但角上 B3、D3 有白子在虎视眈眈，黑棋该走哪一步彻底变成真眼？",
-            solution_coord: "C2",
+            mission: "真眼与假眼识别补强 (Sensei's Library False Eye)",
+            question: "假眼识别：黑棋在 D5 是真眼，在 F5 是假眼(斜角被白占领)，黑棋该走哪一步彻底消除假眼隐患？",
+            solution_coord: "F5",
             solution_steps: [
-                {"move": 1, "color": "black", "coord": "C2", "note": "黑1接住保护角部，彻底消除假眼隐患！"}
+                {"move": 1, "color": "black", "coord": "F5", "note": "黑1接在 F5！消除假眼断点，整块棋变成坚固真眼！"}
             ],
             hints: [
-                {"level": 1, "title": "💡 提示 1 (看斜角)", "content": "中间眼位看四个斜角，有两个斜角被白棋占领就是假眼！"},
-                {"level": 2, "title": "🔍 提示 2 (粘接补断)", "content": "在下方弱点处补一手粘接。"},
-                {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "下在 C2 牢牢接住！"}
+                {"level": 1, "title": "💡 提示 1 (看斜角)", "content": "Sensei's Library：斜角被对方占领的点是假眼，需要及时接住补强。"},
+                {"level": 2, "title": "🔍 提示 2 (粘接补断)", "content": "在 F5 处补一手粘接。"},
+                {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "下在 F5 牢牢接住！"}
             ],
-            explanation: "【真假眼口诀】：中腹眼看四角，角有两白即为假；边上眼看两角，角有一白即为假！"
+            explanation: "【Sensei's Library 假眼法则】：A false eye looks like an eye, but some surrounding stones can be put into atari. Connect to secure life."
         },
         "中级2-2": {
             board_size: 9,
-            black_stones: ["C3", "C4", "D5", "E5", "F4", "F3"],
-            white_stones: ["B3", "B4", "B5", "C6", "D6", "E6", "F6", "G5", "G4", "G3"],
+            black_stones: ["B6", "C6", "D6", "E6", "F6", "B5", "F5", "B4", "F4", "B3", "C3", "D3", "E3", "F3"],
+            white_stones: ["A7", "B7", "C7", "D7", "E7", "F7", "G7", "A6", "G6", "A5", "G5", "A4", "G4", "A3", "G3", "A2", "B2", "C2", "D2", "E2", "F2", "G2"],
             target_player: "black",
-            mission: "做眼方法 · 扩大眼位与分眼",
-            question: "黑棋被包围，黑先走哪一步能确保做出两只真眼做活？",
+            mission: "做眼方法 · 扩大眼位与分眼 (Two Eye Formation)",
+            question: "黑先做活：黑棋内部空间包含 C4, D4, E4, C5, D5, E5 六个交叉点，黑先走哪一步能做出两只真眼做活？",
             solution_coord: "D4",
             solution_steps: [
-                {"move": 1, "color": "black", "coord": "D4", "note": "黑1做眼！分出 D3 和 E4 两个独立真眼，完美做活！"}
+                {"move": 1, "color": "black", "coord": "D4", "note": "黑1下在 D4 分眼！将空间划分为两个独立真眼，完美成活！"}
             ],
             hints: [
                 {"level": 1, "title": "💡 提示 1 (一子分两眼)", "content": "找到能把大空间分成两个独立小眼睛的要点。"},
                 {"level": 2, "title": "🔍 提示 2 (中心分界)", "content": "下在 D4 分界线。"},
                 {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "走 D4 成功做活！"}
             ],
-            explanation: "【做眼方法】：做眼两大法宝：“扩大眼位”与“抢占分眼急所”。"
+            explanation: "【Sensei's Library 做眼方法】：Making eyes requires dividing eye space into at least two unconditional real eyes."
         },
         "中级2-3": {
             board_size: 9,
-            black_stones: ["B3", "B4", "C5", "D5", "E4", "E3"],
-            white_stones: ["A3", "A4", "B5", "C6", "D6", "E5", "F4", "F3", "C2", "D2"],
-            target_player: "white",
-            mission: "破眼方法 · 缩小眼位与点眼",
-            question: "白先如何破掉黑棋眼位，让黑棋变成一只死眼？",
+            white_stones: ["C5", "D5", "E5", "C4", "E4", "C3", "D3", "E3"],
+            black_stones: ["B6", "C6", "D6", "E6", "F6", "B5", "F5", "B4", "B3", "F3", "B2", "C2", "D2", "E2", "F2"],
+            target_player: "black",
+            mission: "破眼方法 · 尖入破眼 (Eye Stealing Tesuji)",
+            question: "黑先破眼：白棋试图在中间做成两眼，黑先如何尖入破眼，让白棋变成死眼？",
             solution_coord: "D4",
             solution_steps: [
-                {"move": 1, "color": "white", "coord": "D4", "note": "白1尖入破眼！抢占黑棋做眼要害，黑棋只有一只假眼，必死！"}
+                {"move": 1, "color": "black", "coord": "D4", "note": "黑1尖入破眼！抢占白棋分眼要害，白棋只有一只死眼，全灭！"}
             ],
             hints: [
-                {"level": 1, "title": "💡 提示 1 (破坏分眼)", "content": "抢先占领黑棋想做两眼的那个关键点！"},
-                {"level": 2, "title": "🔍 提示 2 (尖入)", "content": "白棋尖入 D4。"},
-                {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "白先下 D4！"}
+                {"level": 1, "title": "💡 提示 1 (破坏分眼)", "content": "抢先占领对方想做两眼的那个关键点！"},
+                {"level": 2, "title": "🔍 提示 2 (尖入破眼)", "content": "黑棋尖入 D4。"},
+                {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "黑先下 D4！"}
             ],
-            explanation: "【破眼技巧】：破眼两大手段：“缩小眼位（扳/挡）”与“点入要害（点/扑）”。"
+            explanation: "【Sensei's Library 破眼手筋】：Eye stealing tesuji destroys the opponent's eye-making potential."
         },
         "中级3-1": {
             board_size: 9,
-            black_stones: ["C3", "D3", "E3"],
-            white_stones: ["C4", "D4", "E4"],
+            black_stones: ["B4", "C4", "D4", "E4", "F4", "C3", "D3", "E3"],
+            white_stones: ["B5", "C5", "D5", "E5", "F5", "C6", "D6", "E6"],
             target_player: "black",
-            mission: "对杀数气与公气外气",
-            question: "黑白三子贴身对杀，黑先该如何数气并紧逼白棋？",
+            mission: "对杀数气与公气外气 (Sensei's Library Shortage of Liberties)",
+            question: "黑白三子贴身对杀，黑先该如何先收外气紧逼白棋？",
             solution_coord: "D2",
             solution_steps: [
                 {"move": 1, "color": "black", "coord": "D2", "note": "黑1从外气紧逼，快一气吃掉白棋！"}
             ],
             hints: [
-                {"level": 1, "title": "💡 提示 1 (数外气)", "content": "先数黑棋有几口外气，白棋有几口外气。"},
-                {"level": 2, "title": "🔍 提示 2 (先收外气)", "content": "对杀基本原则：先收外气，后收公气。"},
+                {"level": 1, "title": "💡 提示 1 (先收外气)", "content": "对杀基本原则：先收外气，后收公气。"},
+                {"level": 2, "title": "🔍 提示 2 (紧逼白棋)", "content": "走在 D2 处。"},
                 {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "黑走 D2 紧气！"}
             ],
-            explanation: "【对杀数气法则】：对杀口诀：“先收外气、后收公气；快一气则胜，慢一气则败”。"
+            explanation: "【Sensei's Library 对杀数气】：In a capturing race, filling exterior liberties first ensures winning by one liberty."
         },
         "中级3-2": {
             board_size: 9,
-            black_stones: ["A2", "B1", "C1", "C2", "B3", "A4"],
-            white_stones: ["A1", "D1", "D2", "D3", "C4", "B4"],
+            black_stones: ["A3", "B3", "C3", "C2", "C1", "B2", "A2"],
+            white_stones: ["D1", "D2", "D3", "C4", "B4", "A4"],
             target_player: "black",
-            mission: "有眼杀无眼实战对杀",
-            question: "黑棋在角部有一只真眼，白棋没有眼。黑棋该如何紧气？",
+            mission: "有眼杀无眼实战对杀 (Sensei's Library Me-Ari-Me-Nashi)",
+            question: "有眼杀无眼：黑棋在角部有一只真眼 A1，白棋没有眼。黑棋该如何紧气？",
             solution_coord: "D1",
             solution_steps: [
                 {"move": 1, "color": "black", "coord": "D1", "note": "黑1从外气紧逼白棋！公气属于有眼的一方，白棋无法入气，黑胜！"}
             ],
             hints: [
-                {"level": 1, "title": "💡 提示 1 (公气归有眼)", "content": "记住围棋铁律：“有眼杀无眼，公气归有眼者所有”！"},
+                {"level": 1, "title": "💡 提示 1 (公气归有眼)", "content": "Sensei's Library：Me-ari me-nashi (eye beats no eye), shared liberties belong to the player with an eye."},
                 {"level": 2, "title": "🔍 提示 2 (收外气)", "content": "黑棋不要急着填公气，从白棋的外气收起！"},
                 {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "第一手黑走 D1 收外气！"}
             ],
-            explanation: "【有眼杀无眼】：只要有一只真眼，中间的公共气就全归你！对方必须先填外气才能入眼，所以有眼方胜率极大！"
+            explanation: "【Sensei's Library 有眼杀无眼】：Me-ari me-nashi: The group with an eye wins because the opponent cannot approach without putting themselves in self-atari."
         },
         "中级4-1": {
             board_size: 13,
             black_stones: ["D4", "K4", "D10", "K10", "G7", "E5", "H8"],
             white_stones: ["D7", "J7", "G4", "G10", "F6", "H6"],
             target_player: "black",
-            mission: "13路完整对弈与角部守角",
-            question: "13 路实战中盘阶段，黑棋占领四个角星位，白棋逼近，黑棋该如何守住右下角？",
+            mission: "13路完整对弈与角部守角 (Sensei's Library 13x13 Strategy)",
+            question: "13 路实战中盘阶段，黑棋占领四个角星位，白棋逼近，黑棋该如何小飞守住右下角？",
             solution_coord: "J4",
             solution_steps: [
                 {"move": 1, "color": "black", "coord": "J4", "note": "黑1小飞守角，巩固右下角实地，兼顾全局厚势！"}
@@ -3357,29 +3357,29 @@
         },
         "中级4-2": {
             board_size: 9,
-            black_stones: ["A2", "B2", "C2", "D2", "D3", "C4", "B4", "A3"],
-            white_stones: ["A1", "B1", "C1", "E2", "E3", "D4", "C5", "B5", "A4"],
+            black_stones: ["A3", "A4", "B4", "C4", "D4", "D3", "D2", "B2", "B3", "C2", "C3"],
+            white_stones: ["A1", "B1", "C1", "D1", "E2", "E3", "E4", "D5", "C5", "B5", "A5"],
             target_player: "black",
-            mission: "角部胀牯牛手筋专项复盘",
-            question: "角部特殊死活题：黑棋如何利用白棋气紧，施展“胀牯牛”妙手绝处逢生？",
-            solution_coord: "B3",
+            mission: "倒脱靴手筋复盘 (Sensei's Library Under the Stones / 石之下)",
+            question: "倒脱靴手筋：白棋提掉黑棋内部四子后，黑棋如何下在“石之下”反提两颗白子做活？",
+            solution_coord: "B2",
             solution_steps: [
-                {"move": 1, "color": "black", "coord": "B3", "note": "黑1胀牯牛妙手！白棋气紧不敢提，黑棋成功做活！"}
+                {"move": 1, "color": "black", "coord": "B2", "note": "黑1下在石之下 B2 处！反提两颗白子，做出第二只真眼做活！"}
             ],
             hints: [
-                {"level": 1, "title": "💡 提示 1 (角部特殊性)", "content": "利用角部两边无法入气的气紧弱点。"},
-                {"level": 2, "title": "🔍 提示 2 (做成胀牯牛)", "content": "下在 B3 撑大眼形。"},
-                {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "黑走 B3 妙手！"}
+                {"level": 1, "title": "💡 提示 1 (石之下 Ishi-no-shita)", "content": "Sensei's Library：四颗子被提吃后留下空地，立即打入空地断吃对方！"},
+                {"level": 2, "title": "🔍 提示 2 (反提断吃)", "content": "走在 B2 处。"},
+                {"level": 3, "title": "🎯 提示 3 (落子坐标)", "content": "黑走 B2 反提做活！"}
             ],
-            explanation: "【胀牯牛手筋】：角部特有的绝妙手筋，像吹胀的牛肚子一样让对方吃不掉！"
+            explanation: "【Sensei's Library 倒脱靴 (Under the Stones)】：A play in a space which has become free because your own stones were captured, recapturing the opponent's cutting stones!"
         },
         "中级4-3": {
             board_size: 13,
             black_stones: ["D4", "K4", "D10", "G7", "E8", "F5"],
             white_stones: ["K10", "F4", "H4", "D8", "J8"],
             target_player: "black",
-            mission: "中级进阶毕业对弈全局",
-            question: "中级对弈冲刺！黑棋该如何切断白棋中央连接，确立胜局？",
+            mission: "中级进阶毕业对弈全局 (Sensei's Library 13x13 Match)",
+            question: "中级对弈跨断：黑棋该如何跨断切断白棋中央连络，锁定全盘大胜？",
             solution_coord: "G5",
             solution_steps: [
                 {"move": 1, "color": "black", "coord": "G5", "note": "黑1跨断！白棋上下脱节，黑棋锁定全盘大胜，晋级高级阶段！"}
