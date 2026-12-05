@@ -3600,66 +3600,57 @@
         const tName = t.name || t.title || '';
         const tCode = t.code || '';
 
-        // 1. Direct code lookup (e.g. "1-1", "2-4", "中级1-3", "高级2-1")
-        for (const [codeKey, puzzle] of Object.entries(WEIQI_PUZZLE_DATABASE)) {
-            if (tCode === codeKey || tName.includes(codeKey)) {
-                return puzzle;
-            }
+        // Determine Stage strictly first to prevent "1-1" / "1-2" across stages from collision
+        const isAdvanced = tName.includes('高级') || tName.includes('19路') || (t.stage && t.stage.includes('高级'));
+        const isIntermediate = tName.includes('中级') || tName.includes('13路') || (t.stage && t.stage.includes('中级'));
+
+        // 1. Advanced Stage (19路 / 13路 全局实战与定式)
+        if (isAdvanced) {
+            if (tCode === '高级1-1' || tName.includes('1-1') || tName.includes('角→边') || tName.includes('草肚皮')) return WEIQI_PUZZLE_DATABASE["高级1-1"];
+            if (tCode === '高级1-2' || tName.includes('1-2') || tName.includes('星位') || tName.includes('小飞挂')) return WEIQI_PUZZLE_DATABASE["高级1-2"];
+            if (tCode === '高级1-3' || tName.includes('1-3') || tName.includes('三连星') || tName.includes('布局实战')) return WEIQI_PUZZLE_DATABASE["高级1-3"];
+            if (tCode === '高级2-1' || tName.includes('2-1') || tName.includes('基本连接') || tName.includes('双连接')) return WEIQI_PUZZLE_DATABASE["高级2-1"];
+            if (tCode === '高级2-2' || tName.includes('2-2') || tName.includes('分断技巧') || tName.includes('跨断')) return WEIQI_PUZZLE_DATABASE["高级2-2"];
+            if (tCode === '高级2-3' || tName.includes('2-3') || tName.includes('连接与分断') || tName.includes('夹断')) return WEIQI_PUZZLE_DATABASE["高级2-3"];
+            if (tCode === '高级3-1' || tName.includes('3-1') || tName.includes('先手') || tName.includes('后手')) return WEIQI_PUZZLE_DATABASE["高级3-1"];
+            if (tCode === '高级3-2' || tName.includes('3-2') || tName.includes('目数计算') || tName.includes('官子')) return WEIQI_PUZZLE_DATABASE["高级3-2"];
+            if (tCode === '高级4-1' || tName.includes('4-1') || tName.includes('19路对弈') || tName.includes('让子棋')) return WEIQI_PUZZLE_DATABASE["高级4-1"];
+            if (tCode === '高级4-2' || tName.includes('4-2') || tName.includes('综合复盘') || tName.includes('复盘推演')) return WEIQI_PUZZLE_DATABASE["高级4-2"];
+            if (tCode === '高级4-3' || tName.includes('4-3') || tName.includes('最终对弈') || tName.includes('毕业')) return WEIQI_PUZZLE_DATABASE["高级4-3"];
+            return WEIQI_PUZZLE_DATABASE["高级1-1"];
         }
 
-        // 2. Keyword-based matching
-        if (tName.includes('认识棋盘') || tName.includes('气')) return WEIQI_PUZZLE_DATABASE["1-1"];
-        if (tName.includes('提子') || tName.includes('禁着点')) return WEIQI_PUZZLE_DATABASE["1-2"];
-        if (tName.includes('打劫')) return WEIQI_PUZZLE_DATABASE["1-3"];
-        if (tName.includes('双叫吃')) return WEIQI_PUZZLE_DATABASE["2-1"];
-        if (tName.includes('征子')) return WEIQI_PUZZLE_DATABASE["2-2"];
-        if (tName.includes('枷吃')) return WEIQI_PUZZLE_DATABASE["2-3"];
-        if (tName.includes('倒扑')) return WEIQI_PUZZLE_DATABASE["2-4"];
-        if (tName.includes('数子法') || (tName.includes('数子') && tName.includes('初级'))) return WEIQI_PUZZLE_DATABASE["3-1"];
-        if (tName.includes('判断胜负')) return WEIQI_PUZZLE_DATABASE["3-2"];
-        if (tName.includes('完整下完一盘')) return WEIQI_PUZZLE_DATABASE["4-1"];
-        if (tName.includes('吃子小游戏')) return WEIQI_PUZZLE_DATABASE["4-2"];
-        if (tName.includes('初级') && tName.includes('阶段性对弈')) return WEIQI_PUZZLE_DATABASE["4-3"];
-
-        if (tName.includes('直三') || tName.includes('弯三')) return WEIQI_PUZZLE_DATABASE["中级1-1"];
-        if (tName.includes('直四') || tName.includes('弯四')) return WEIQI_PUZZLE_DATABASE["中级1-2"];
-        if (tName.includes('方四') || tName.includes('丁四')) return WEIQI_PUZZLE_DATABASE["中级1-3"];
-        if (tName.includes('死活型综合') || tName.includes('刀把五')) return WEIQI_PUZZLE_DATABASE["中级1-4"];
-        if (tName.includes('真眼') || tName.includes('假眼')) return WEIQI_PUZZLE_DATABASE["中级2-1"];
-        if (tName.includes('做眼')) return WEIQI_PUZZLE_DATABASE["中级2-2"];
-        if (tName.includes('破眼')) return WEIQI_PUZZLE_DATABASE["中级2-3"];
-        if (tName.includes('中级') && tName.includes('数气')) return WEIQI_PUZZLE_DATABASE["中级3-1"];
-        if (tName.includes('对杀基本判断') || tName.includes('有眼杀无眼')) return WEIQI_PUZZLE_DATABASE["中级3-2"];
-        if (tName.includes('13路完整对弈')) return WEIQI_PUZZLE_DATABASE["中级4-1"];
-        if (tName.includes('死活专项复盘') || tName.includes('胀牯牛')) return WEIQI_PUZZLE_DATABASE["中级4-2"];
-        if (tName.includes('中级') && tName.includes('阶段性对弈')) return WEIQI_PUZZLE_DATABASE["中级4-3"];
-
-        if (tName.includes('角→边') || tName.includes('草肚皮')) return WEIQI_PUZZLE_DATABASE["高级1-1"];
-        if (tName.includes('星位') || tName.includes('小飞挂')) return WEIQI_PUZZLE_DATABASE["高级1-2"];
-        if (tName.includes('布局实战') || tName.includes('三连星')) return WEIQI_PUZZLE_DATABASE["高级1-3"];
-        if (tName.includes('基本连接') || tName.includes('双连接')) return WEIQI_PUZZLE_DATABASE["高级2-1"];
-        if (tName.includes('分断技巧') || tName.includes('跨断')) return WEIQI_PUZZLE_DATABASE["高级2-2"];
-        if (tName.includes('连接与分断实战')) return WEIQI_PUZZLE_DATABASE["高级2-3"];
-        if (tName.includes('先手') || tName.includes('后手')) return WEIQI_PUZZLE_DATABASE["高级3-1"];
-        if (tName.includes('目数计算') || tName.includes('官子')) return WEIQI_PUZZLE_DATABASE["高级3-2"];
-        if (tName.includes('完整19路对弈')) return WEIQI_PUZZLE_DATABASE["高级4-1"];
-        if (tName.includes('综合复盘')) return WEIQI_PUZZLE_DATABASE["高级4-2"];
-        if (tName.includes('高级') && (tName.includes('最终对弈') || tName.includes('毕业'))) return WEIQI_PUZZLE_DATABASE["高级4-3"];
-
-        // 3. Match from globalWeiqiCurriculumStages
-        if (globalWeiqiCurriculumStages && globalWeiqiCurriculumStages.length > 0) {
-            for (const stage of globalWeiqiCurriculumStages) {
-                for (const mod of (stage.modules || [])) {
-                    for (const item of (mod.templates || [])) {
-                        if (item.board_puzzle && (tName.includes(item.name) || item.name.includes(tName))) {
-                            return item.board_puzzle;
-                        }
-                    }
-                }
-            }
+        // 2. Intermediate Stage (死活攻防与13路)
+        if (isIntermediate) {
+            if (tCode === '中级1-1' || tName.includes('1-1') || tName.includes('直三') || tName.includes('弯三')) return WEIQI_PUZZLE_DATABASE["中级1-1"];
+            if (tCode === '中级1-2' || tName.includes('1-2') || tName.includes('直四') || tName.includes('弯四')) return WEIQI_PUZZLE_DATABASE["中级1-2"];
+            if (tCode === '中级1-3' || tName.includes('1-3') || tName.includes('方四') || tName.includes('丁四') || tName.includes('笠帽四')) return WEIQI_PUZZLE_DATABASE["中级1-3"];
+            if (tCode === '中级1-4' || tName.includes('1-4') || tName.includes('刀把五') || tName.includes('死活型综合')) return WEIQI_PUZZLE_DATABASE["中级1-4"];
+            if (tCode === '中级2-1' || tName.includes('2-1') || tName.includes('真眼') || tName.includes('假眼')) return WEIQI_PUZZLE_DATABASE["中级2-1"];
+            if (tCode === '中级2-2' || tName.includes('2-2') || tName.includes('做眼')) return WEIQI_PUZZLE_DATABASE["中级2-2"];
+            if (tCode === '中级2-3' || tName.includes('2-3') || tName.includes('破眼')) return WEIQI_PUZZLE_DATABASE["中级2-3"];
+            if (tCode === '中级3-1' || tName.includes('3-1') || tName.includes('数气')) return WEIQI_PUZZLE_DATABASE["中级3-1"];
+            if (tCode === '中级3-2' || tName.includes('3-2') || tName.includes('有眼杀无眼') || tName.includes('对杀基本')) return WEIQI_PUZZLE_DATABASE["中级3-2"];
+            if (tCode === '中级4-1' || tName.includes('4-1') || tName.includes('13路完整对弈')) return WEIQI_PUZZLE_DATABASE["中级4-1"];
+            if (tCode === '中级4-2' || tName.includes('4-2') || tName.includes('倒脱靴') || tName.includes('死活专项复盘') || tName.includes('石之下')) return WEIQI_PUZZLE_DATABASE["中级4-2"];
+            if (tCode === '中级4-3' || tName.includes('4-3') || (tName.includes('阶段性对弈') && tName.includes('中级'))) return WEIQI_PUZZLE_DATABASE["中级4-3"];
+            return WEIQI_PUZZLE_DATABASE["中级1-1"];
         }
 
-        // Return first puzzle if nothing else matched
+        // 3. Beginner Stage (9路吃子与手筋)
+        if (tCode === '1-1' || tCode === '初级1-1' || tName.includes('1-1') || tName.includes('认识棋盘') || tName.includes('气')) return WEIQI_PUZZLE_DATABASE["1-1"];
+        if (tCode === '1-2' || tCode === '初级1-2' || tName.includes('1-2') || tName.includes('提子') || tName.includes('禁着点')) return WEIQI_PUZZLE_DATABASE["1-2"];
+        if (tCode === '1-3' || tCode === '初级1-3' || tName.includes('1-3') || tName.includes('打劫')) return WEIQI_PUZZLE_DATABASE["1-3"];
+        if (tCode === '2-1' || tCode === '初级2-1' || tName.includes('2-1') || tName.includes('双叫吃')) return WEIQI_PUZZLE_DATABASE["2-1"];
+        if (tCode === '2-2' || tCode === '初级2-2' || tName.includes('2-2') || tName.includes('征子')) return WEIQI_PUZZLE_DATABASE["2-2"];
+        if (tCode === '2-3' || tCode === '初级2-3' || tName.includes('2-3') || tName.includes('枷吃')) return WEIQI_PUZZLE_DATABASE["2-3"];
+        if (tCode === '2-4' || tCode === '初级2-4' || tName.includes('2-4') || tName.includes('倒扑')) return WEIQI_PUZZLE_DATABASE["2-4"];
+        if (tCode === '3-1' || tCode === '初级3-1' || tName.includes('3-1') || tName.includes('数子法')) return WEIQI_PUZZLE_DATABASE["3-1"];
+        if (tCode === '3-2' || tCode === '初级3-2' || tName.includes('3-2') || tName.includes('判断胜负')) return WEIQI_PUZZLE_DATABASE["3-2"];
+        if (tCode === '4-1' || tCode === '初级4-1' || tName.includes('4-1') || tName.includes('完整下完一盘')) return WEIQI_PUZZLE_DATABASE["4-1"];
+        if (tCode === '4-2' || tCode === '初级4-2' || tName.includes('4-2') || tName.includes('吃子小游戏')) return WEIQI_PUZZLE_DATABASE["4-2"];
+        if (tCode === '4-3' || tCode === '初级4-3' || tName.includes('4-3') || tName.includes('阶段性对弈')) return WEIQI_PUZZLE_DATABASE["4-3"];
+
         return WEIQI_PUZZLE_DATABASE["1-1"];
     }
 
